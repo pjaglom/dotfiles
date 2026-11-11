@@ -84,6 +84,7 @@
 	  pkgs.curl
           pkgs.discord
 	  pkgs.git
+          pkgs.gitleaks
 	  pkgs.gh
           #pkgs.ghostty
 	  pkgs.gnupg
