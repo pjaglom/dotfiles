@@ -260,6 +260,21 @@
       # Necessary for using flakes on this system.
       nix.settings.experimental-features = "nix-command flakes";
 
+      # Keep the Nix store from growing without limit.
+      # Every Sunday at 03:00, delete system generations older than 14 days
+      # and everything in the store that nothing refers to any more.
+      nix.gc.automatic = true;
+      nix.gc.interval = { Weekday = 0; Hour = 3; Minute = 0; };
+      nix.gc.options = "--delete-older-than 14d";
+
+      # Replace identical files in the store with links to one copy.
+      nix.optimise.automatic = true;
+
+      # Safety net during builds: if free disk space falls below 20 GB,
+      # collect garbage until 60 GB is free.
+      nix.settings.min-free = 21474836480;
+      nix.settings.max-free = 64424509440;
+
       # Enable alternative shell support in nix-darwin.
       # programs.fish.enable = true;
       programs.zsh.enable = true;
