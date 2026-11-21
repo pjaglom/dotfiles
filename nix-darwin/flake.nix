@@ -139,7 +139,6 @@
           "ffmpeg"
           "gcc"
           # "pwndbg/tap/pwndbg-lldb" # couldn't get this to work right
-          "gemini-cli"
           "get_iplayer"
           "ghidra"
           "googletest"
