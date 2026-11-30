@@ -13,7 +13,7 @@
 
     # Homebrew itself — pinned to a release tag; bump this when homebrew-core outruns it
     brew-src = {
-      url = "github:Homebrew/brew/7.0.9";
+      url = "github:Homebrew/brew/7.0.16";
       flake = false;
     };
     nix-homebrew = {
@@ -80,6 +80,7 @@
 	[ inputs.pwndbg.packages.${pkgs.stdenv.hostPlatform.system}.pwndbg-lldb
           pkgs.alacritty
           pkgs.atuin
+          pkgs.betterleaks
 	  pkgs.colorls
 	  pkgs.curl
           pkgs.discord
@@ -140,6 +141,7 @@
           "gcc"
           # "pwndbg/tap/pwndbg-lldb" # couldn't get this to work right
           "get_iplayer"
+          "git-lfs"
           "ghidra"
           "googletest"
           "graphviz"
