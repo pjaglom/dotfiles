@@ -3,6 +3,8 @@
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixpkgs-unstable";
+    # Terraform pinned to 1.17.2 (SpoilerSafe pins it exactly; 2026-12-12)
+    nixpkgs-terraform.url = "github:NixOS/nixpkgs/478c8314389ef60a6286b825d8ab363ab62f73bd";
     nix-darwin.url = "github:LnL7/nix-darwin";
     pwndbg.url = "github:pwndbg/pwndbg";
     nix-darwin.inputs.nixpkgs.follows = "nixpkgs";
@@ -103,7 +105,7 @@
         # pkgs.signal-desktop # moved to brew for better upgrade supportability
           pkgs.ssm-session-manager-plugin
 	  pkgs.slack
-          pkgs.terraform
+          (import inputs.nixpkgs-terraform { system = pkgs.stdenv.hostPlatform.system; config.allowUnfree = true; }).terraform
           pkgs.tmux
         #  pkgs.virtualbox
 	  pkgs.wget
