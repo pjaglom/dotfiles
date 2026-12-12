@@ -158,6 +158,7 @@
           "pyenv-virtualenv"
           "qemu"
           "rclone"
+          "rust"
           "sevenzip"
           "sqlite"
           "swiftlint"
