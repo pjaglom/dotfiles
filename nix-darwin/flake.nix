@@ -185,6 +185,7 @@
           "carbon-copy-cloner"
           "claude"
           "claude-code"
+          "claude-duet"
           "cursor"
           "cyberduck"
           "daisydisk"
