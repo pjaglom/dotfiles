@@ -5,6 +5,8 @@
     nixpkgs.url = "github:NixOS/nixpkgs/nixpkgs-unstable";
     # Terraform pinned to 1.17.2 (SpoilerSafe pins it exactly; 2026-12-12)
     nixpkgs-terraform.url = "github:NixOS/nixpkgs/478c8314389ef60a6286b825d8ab363ab62f73bd";
+    # betterleaks pinned to 1.10.1 (SpoilerSafe CI pins it exactly; 2026-12-12)
+    nixpkgs-betterleaks.url = "github:NixOS/nixpkgs/aa994752b26810444f71141fd14eb427c0748824";
     nix-darwin.url = "github:LnL7/nix-darwin";
     pwndbg.url = "github:pwndbg/pwndbg";
     nix-darwin.inputs.nixpkgs.follows = "nixpkgs";
@@ -82,7 +84,7 @@
 	[ inputs.pwndbg.packages.${pkgs.stdenv.hostPlatform.system}.pwndbg-lldb
           pkgs.alacritty
           pkgs.atuin
-          pkgs.betterleaks
+          (import inputs.nixpkgs-betterleaks { system = pkgs.stdenv.hostPlatform.system; }).betterleaks
 	  pkgs.colorls
 	  pkgs.curl
           pkgs.discord
